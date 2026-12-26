@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Nuestra historia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+
+    <section class="page active">
+        <div class="heart">♥</div>
+        <small>PARA MI PERSONA FAVORITA MI PAULITA</small>
+        <h1>Mi historia favorita eres tú</h1>
+        <p>Un pequeño regalo para guardar nuestros recuerdos.</p>
+
+        <button class="envelope" id="cover" aria-label="Abrir sobre">
+            <span class="paper">Para ti ♡</span>
+            <span class="flap"></span>
+            <span class="front"></span>
+            <span class="bow">♥</span>
+        </button>
+
+        <button id="start">Abrir mi carta ♡</button>
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Bienvenida a nuestra historia</h1>
+        <p>Preparé esto para recordar las pequeñas cosas que hacen especiales nuestros dias cada página guarda un poquito de lo que significa compartir mi amor contigo.</p>
+        <div class="ornament">──── ♡ ────</div>
+        <p>Espero que disfrutes cada detalle.</p>
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Cuatro meses juntos</h1>
+        <p>El día que comenzó nuestra historia.</p>
+
+        <div class="calendar">
+            <h2>Agosto 2026</h2>
+            <div id="days"></div>
+        </div>
+
+        <p>26 de agosto de 2026</p>
+        <div id="counter"></div>
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Cuatro meses juntos</h1>
+        <p>Una carta para celebrar nuestros momentos.</p>
+
+        <div class="letter-space">
+            <button class="envelope" id="surprise" aria-label="Abrir carta sorpresa" aria-expanded="false">
+                <span class="paper">
+                    Gracias por estos cuatro meses de bonitos momentos y aprender juntos. Me alegra todo lo que hemos compartido y me hace ilusión y seguir creando momentos bonitos contigo. ♡
+                </span>
+                <span class="flap"></span>
+                <span class="front"></span>
+                <span class="bow">🎀</span>
+            </button>
+        </div>
+
+        <button id="letterToggle">Abrir carta ♡</button>
+    </section>
+
+    <section class="page">
+        <div class="birds">❧ ♡ ❧</div>
+        <h1>Lo que siento por ti</h1>
+
+        <div class="prose">
+            <p>Hay momentos que parecen pequeños pero terminan convirtiéndose en recuerdos mas enormes de mi vida. Me gusta compartir contigo las conversaciones las risas y los días tranquilos.</p>
+
+            <p>Gracias por sacar lo más lindo de mí y motivarme a ser una mejor persona. Quiero seguir aprendiendo a escucharte cuidando la confianza y demostrando con acciones lo que siento.</p>
+
+            <p>Me alegra haberte conocido y poder compartir esta parte de mi vida contigo. TE AMO</p>
+        </div>
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Uno de mis recuerdos favoritos</h1>
+
+        <div class="photo">
+            <img src="foto.jpg" alt="Nuestro recuerdo" onerror="this.hidden=true">
+            
+        </div>
+
+        <div class="puzzle">🧩 ♥ 🧩</div>
+
+        
+
+        <p class="note">Si pudiera guardar nuestros momentos en una cajita tendría una colección de mil recuerdos favoritos.</p>
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Pequeñas cosas que adoro</h1>
+
+        <ul class="reasons">
+            <li>Tu manera de hacerme reír.</li>
+            <li>Las conversaciones que compartimos.</li>
+            <li>Tu forma de escuchar.</li>
+            <li>Los recuerdos que creamos.</li>
+            <li>Sobre todo tu manera de ser.</li>
+        </ul>
+
+        <div class="photo">
+            <img src="foto2.jpg" alt="Otro recuerdo" onerror="this.hidden=true">
+            <span>Otra foto especial</span>
+        </div>
+
+       
+    </section>
+
+    <section class="page">
+        <div class="heart">♥</div>
+        <h1>Un nuevo año contigo</h1>
+        <h2>2027</h2>
+
+        <p>Este año me regaló algunos de mis recuerdos favoritos. Ahora que termina, deseo que el siguiente esté lleno de nuevas experiencias, risas y oportunidades para crecer juntos.</p>
+
+        <p>Gracias por formar parte de mi historia. Feliz Año Nuevo. ♡</p>
+
+        <button id="restart">Volver al comienzo</button>
+    </section>
+
+    <nav>
+        <button id="prev">Anterior</button>
+        <small id="progress"></small>
+        <button id="next">Siguiente</button>
+    </nav>
+
+</main>
+
+<!-- MUSICA DE FONDO -->
+
+<audio id="musica" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+<script>
+    const musica = document.getElementById("musica");
+    musica.volume = 0.4;
+
+    document.addEventListener("click", function iniciarMusica() {
+        musica.play().then(function () {
+            document.removeEventListener("click", iniciarMusica);
+        }).catch(console.error);
+    });
+</script>
+
+</body>
+</html>

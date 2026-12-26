@@ -1,0 +1,62 @@
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 12% 18%,#fff9 0%,transparent 24%),radial-gradient(ellipse at 85% 65%,#fff9 0%,transparent 28%),linear-gradient(155deg,#81b5e6,#c5e9f2 65%,#a6e5df);font-family:Georgia,serif;color:#98263d}main{width:min(100%,420px);background:#fff8eb;border:1px solid #c7b6a4;border-radius:16px;box-shadow:0 12px 35px #395b7b30;padding:24px;text-align:center}.page{display:none;min-height:490px}.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:appear .45s ease}h1{font-size:34px;font-weight:normal;font-style:italic;margin:12px 0}h2{font-weight:normal;font-style:italic}p{line-height:1.55;margin:12px 0}.heart{font-size:30px;color:#bd2342}small{letter-spacing:2px}button,.upload{background:#98263d;color:white;border:0;border-radius:25px;padding:11px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.35;cursor:default}nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:24px}nav button{font-size:13px}.envelope{position:relative;display:block;width: min(260px,90%);height:150px;background:#ded7cf;border-radius:5px;margin:35px auto 22px;padding:0;color:#98263d;perspective:700px;overflow:visible}.paper{position:absolute;left:5%;width:90%;bottom:8px;height:138px;background:#fffdf8;box-shadow:0 0 6px #0002;padding:12px;font-size:13px;line-height:1.35;transition:transform 1s .25s;display:grid;place-items:center}.flap,.front{position:absolute;inset:0}.flap{background:#e9e0d7;clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .65s}.front{background:linear-gradient(35deg,#ddd5cc 49%,#c5bbb1 50%,#eee6dc 51%);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}.bow{position:absolute;top:48%;left:50%;transform:translateX(-50%);font-size:37px;transition:opacity .4s,scale .4s}.open .bow{opacity:0;scale:1.5}.open .flap{transform:rotateX(180deg)}.open .paper{transform:translateY(-125px)}.letter-space{width:100%;padding-top:120px}.calendar{width:100%;background:#90aff0;color:white;padding:15px;border:5px dotted #fff8eb;border-radius:16px}.calendar h2{font-size:30px;margin:4px 0 15px}#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:13px}#days span{display:grid;place-items:center;min-height:29px}.special{background:#b51e3b;border-radius:50%;font-weight:bold}.prose{text-align:left;font-style:italic}.birds,.ornament{font-size:36px}.photo{position:relative;width:min(220px,90%);aspect-ratio:3/4;border:8px dotted #90aff0;background:#e9e2d7;display:grid;place-items:center;overflow:hidden}.photo img{position:absolute;width:100%;height:100%;object-fit:cover}.photo img[hidden]{display:none}.photo span{font-size:13px}.upload{font-size:12px;margin:10px}.upload input{display:none}.puzzle{font-size:30px}.note{border:1px solid #c6a4a4;border-radius:12px;padding:12px;font-style:italic}.reasons{text-align:left;line-height:1.8}.float{position:fixed;pointer-events:none;color:#bc2344;animation:fly 1.5s ease-out forwards;z-index:10}@keyframes fly{to{transform:translate(var(--x),-160px);opacity:0}}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* CORRECCION DE LA CARTA DE CUATRO MESES */
+
+.letter-space {
+    width: 100%;
+    padding-top: 180px;
+    padding-bottom: 15px;
+}
+
+#surprise {
+    width: min(280px, 95%);
+    height: 160px;
+    margin: 15px auto 20px;
+}
+
+#surprise .paper {
+    height: 175px;
+    padding: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-y: auto;
+    z-index: 1;
+    transition: transform 1.2s ease, z-index 0s .6s;
+}
+
+#surprise .front {
+    z-index: 2;
+}
+
+#surprise .flap {
+    z-index: 3;
+}
+
+#surprise .bow {
+    z-index: 4;
+}
+
+#surprise.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+#surprise.open .paper {
+    transform: translateY(-165px);
+    z-index: 5;
+}
+
+#surprise.open .bow {
+    opacity: 0;
+}
+
+@media (max-width: 480px) {
+    #surprise .paper {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .letter-space {
+        padding-top: 180px;
+    }
+}
